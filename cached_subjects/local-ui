@@ -1,0 +1,136 @@
+5833:7:version;1:9#4:mode;7:regular;8:response;3844:6:reason;2:OK,11:status_code;3:200#13:timestamp_end;18:1796038833.4653802^15:timestamp_start;17:1796038833.463897^8:trailers;0:~7:content;3458:<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Webpage</title>
+  <style>
+    body {
+      margin: 2rem;
+      font-family: Arial, sans-serif;
+    }
+
+    button {
+      padding: 0.4rem 0.7rem;
+      cursor: pointer;
+    }
+
+    dialog {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="landing">
+      <h1>Landing page</h1>
+      <button id="home" type="button">Home</button>
+      <button id="about" type="button">About</button>
+    </section>
+
+    <section id="homepage" hidden>
+      <h1>Homepage</h1>
+      <button id="backToLanding" type="button">Back to landing page</button>
+      <button id="details" type="button">Details</button>
+    </section>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">About</h2>
+    <p>This is a simple About dialog.</p>
+    <button id="viewName" type="button">View name</button>
+    <span id="name" hidden>Ada Lovelace</span>
+    <br>
+    <button id="viewAge" type="button">View age</button>
+    <span id="age" hidden>36</span>
+    <br><br>
+    <button id="close" type="button">Close</button>
+  </dialog>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const dialog = $("dialog");
+
+    function showPage(page) {
+      const isHomepage = page === "homepage";
+      $("landing").hidden = isHomepage;
+      $("homepage").hidden = !isHomepage;
+      if (isHomepage) {
+        if (document.activeElement instanceof HTMLElement) {
+          document.activeElement.blur();
+        }
+      } else {
+        $("home").focus();
+      }
+    }
+
+    window.addEventListener("hashchange", () => {
+      showPage(location.hash === "#homepage" ? "homepage" : "landing");
+    });
+
+    $("home").addEventListener("click", () => {
+      if (location.hash !== "#homepage") location.hash = "homepage";
+    });
+
+    $("backToLanding").addEventListener("click", () => {
+      location.hash = "";
+    });
+
+    $("about").addEventListener("click", () => {
+      dialog.showModal();
+      $("viewName").focus();
+    });
+
+    $("close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("cancel", event => event.preventDefault());
+    dialog.addEventListener("keydown", event => {
+      if (event.key !== "Tab") return;
+
+      const focusableElements = [...dialog.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )].filter(element => !element.hidden);
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
+      }
+    });
+    $("viewName").addEventListener("click", () => $("name").hidden = false);
+    $("viewAge").addEventListener("click", () => $("age").hidden = false);
+
+    dialog.addEventListener("close", () => {
+      $("name").hidden = true;
+      $("age").hidden = true;
+      $("about").focus();
+    });
+
+    if (location.hash === "#homepage") showPage("homepage");
+  </script>
+</body>
+</html>
+,7:headers;200:37:6:Server,24:SimpleHTTP Python/3.15.2,]40:4:Date,29:Mon, 30 Nov 2026 11:40:33 GMT,]28:12:Content-type,9:text/html,]25:14:Content-Length,4:3458,]50:13:Last-Modified,29:Mon, 30 Nov 2026 11:15:39 GMT,]]12:http_version;8:HTTP/1.0,}7:request;1023:4:path;1:/,9:authority;0:,6:scheme;4:http,6:method;3:GET,4:port;4:8000#4:host;9:localhost;13:timestamp_end;18:1796038833.4563782^15:timestamp_start;18:1796038833.4510562^8:trailers;0:~7:content;0:,7:headers;784:25:4:Host,14:localhost:8000,]34:16:Proxy-Connection,10:keep-alive,]81:9:sec-ch-ua,65:"Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158",]25:16:sec-ch-ua-mobile,2:?0,]32:18:sec-ch-ua-platform,7:"macOS",]33:25:Upgrade-Insecure-Requests,1:1,]136:10:User-Agent,117:Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36,]159:6:Accept,145:text/html,application/xhtml+xml,application/xml;q=0.9,image/jxl,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7,]25:14:Sec-Fetch-Site,4:none,]29:14:Sec-Fetch-Mode,8:navigate,]23:14:Sec-Fetch-User,2:?1,]29:14:Sec-Fetch-Dest,8:document,]46:15:Accept-Encoding,23:gzip, deflate, br, zstd,]49:15:Accept-Language,26:en-GB,en-US;q=0.9,en;q=0.8,]]12:http_version;8:HTTP/1.1,}8:metadata;0:}6:marked;5:false!9:is_replay;0:~11:intercepted;5:false!4:type;4:http;11:server_conn;390:3:via;0:~13:timestamp_end;0:~19:timestamp_tls_setup;0:~19:timestamp_tcp_setup;18:1796038833.4590678^15:timestamp_start;18:1796038833.4576929^11:tls_version;0:~21:alpn_proto_negotiated;0:~3:sni;0:~4:cert;0:~15:tls_established;5:false!14:source_address;20:9:127.0.0.1;5:52648#]10:ip_address;19:9:127.0.0.1;4:8000#]7:address;19:9:localhost;4:8000#]2:id;36:c3dce724-712c-40c2-9013-5bd05e150a7e;}11:client_conn;333:14:tls_extensions;0:~11:tls_version;0:~21:alpn_proto_negotiated;0:~11:cipher_name;0:~3:sni;0:~13:timestamp_end;0:~19:timestamp_tls_setup;0:~15:timestamp_start;17:1796038833.443723^8:mitmcert;0:~10:clientcert;0:~15:tls_established;5:false!7:address;36:16:::ffff:127.0.0.1;5:52646#1:0#1:0#]2:id;36:f50c9116-4926-4b50-acf3-f419e1645aa0;}5:error;0:~2:id;36:5ce47bfa-c9f8-46e2-bcc8-82a5414d60e0;}2747:7:version;1:9#4:mode;7:regular;8:response;844:6:reason;14:File not found,11:status_code;3:404#13:timestamp_end;17:1796038833.492071^15:timestamp_start;18:1796038833.4912488^8:trailers;0:~7:content;460:<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <style type="text/css">
+            :root {
+                color-scheme: light dark;
+            }
+        </style>
+        <title>Error response</title>
+    </head>
+    <body>
+        <h1>Error response</h1>
+        <p>Error code: 404</p>
+        <p>Message: File not found.</p>
+        <p>Error code explanation: 404 - Nothing matches the given URI.</p>
+    </body>
+</html>
+,7:headers;186:37:6:Server,24:SimpleHTTP Python/3.15.2,]40:4:Date,29:Mon, 30 Nov 2026 11:40:33 GMT,]22:10:Connection,5:close,]43:12:Content-Type,23:text/html;charset=utf-8,]24:14:Content-Length,3:460,]]12:http_version;8:HTTP/1.0,}7:request;941:4:path;12:/favicon.ico,9:authority;0:,6:scheme;4:http,6:method;3:GET,4:port;4:8000#4:host;9:localhost;13:timestamp_end;17:1796038833.489307^15:timestamp_start;18:1796038833.4866529^8:trailers;0:~7:content;0:,7:headers;691:25:4:Host,14:localhost:8000,]34:16:Proxy-Connection,10:keep-alive,]32:18:sec-ch-ua-platform,7:"macOS",]136:10:User-Agent,117:Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36,]81:9:sec-ch-ua,65:"Chromium";v="158", "Not.A/Brand";v="24", "Google Chrome";v="158",]25:16:sec-ch-ua-mobile,2:?0,]87:6:Accept,74:image/jxl,image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8,]33:14:Sec-Fetch-Site,11:same-origin,]28:14:Sec-Fetch-Mode,7:no-cors,]26:14:Sec-Fetch-Dest,5:image,]36:7:Referer,22:http://localhost:8000/,]46:15:Accept-Encoding,23:gzip, deflate, br, zstd,]49:15:Accept-Language,26:en-GB,en-US;q=0.9,en;q=0.8,]]12:http_version;8:HTTP/1.1,}8:metadata;0:}6:marked;5:false!9:is_replay;0:~11:intercepted;5:false!4:type;4:http;11:server_conn;387:3:via;0:~13:timestamp_end;0:~19:timestamp_tls_setup;0:~19:timestamp_tcp_setup;16:1796038833.49054^15:timestamp_start;17:1796038833.489951^11:tls_version;0:~21:alpn_proto_negotiated;0:~3:sni;0:~4:cert;0:~15:tls_established;5:false!14:source_address;20:9:127.0.0.1;5:52653#]10:ip_address;19:9:127.0.0.1;4:8000#]7:address;19:9:localhost;4:8000#]2:id;36:af65d233-4cf9-4536-9233-ef7572d7ac08;}11:client_conn;334:14:tls_extensions;0:~11:tls_version;0:~21:alpn_proto_negotiated;0:~11:cipher_name;0:~3:sni;0:~13:timestamp_end;0:~19:timestamp_tls_setup;0:~15:timestamp_start;18:1796038833.4620218^8:mitmcert;0:~10:clientcert;0:~15:tls_established;5:false!7:address;36:16:::ffff:127.0.0.1;5:52649#1:0#1:0#]2:id;36:accce62c-d589-4fa1-b0d3-fbd3f899e682;}5:error;0:~2:id;36:cdafe32d-fc66-4bfb-9886-f44af8c30bb2;}

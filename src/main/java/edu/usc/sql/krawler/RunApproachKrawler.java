@@ -200,6 +200,7 @@ public class RunApproachKrawler {
 
   public static void hardReset() {
     // reset everything for testing another subject
+    Results.clearNodeNames();
     Config.shutdownAllDrivers();
     Config.shutdownAllMitmProxies();
 

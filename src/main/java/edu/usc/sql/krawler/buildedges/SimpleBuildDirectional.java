@@ -1,6 +1,7 @@
 package edu.usc.sql.krawler.buildedges;
 
 import edu.usc.sql.krawler.buildgraphs.CrawlTraceToState;
+import edu.usc.sql.krawler.buildnodes.ExtractNodesJavaScript;
 import edu.usc.sql.krawler.graphs.UIGraphEdge;
 import edu.usc.sql.krawler.graphs.UIGraphNode;
 import edu.usc.sql.krawler.interaction.KeyStrokeExecutor;
@@ -12,6 +13,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -71,9 +73,13 @@ public class SimpleBuildDirectional {
 
       for (int i = 0; i < numberIterations; i++) {
         try {
+          WebElement focusedElement = refDriver.switchTo().activeElement();
           String current_element_focus_xpath =
-                  Utils.getRealXpath(refDriver, refDriver.switchTo().activeElement());
+                  Utils.getRealXpath(refDriver, focusedElement);
 
+          if (!"iframe".equalsIgnoreCase(focusedElement.getTagName())) {
+            ExtractNodesJavaScript.captureNodeName(refDriver, current_element_focus_xpath, focusedElement);
+          }
           navigationSequenceXpaths.add(current_element_focus_xpath);
 
           if (direction.equals("TAB")) {

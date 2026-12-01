@@ -24,18 +24,22 @@ public class GetPageEntryElement {
 
         WebElement v_entry = refDriver.switchTo().activeElement();
         v_entry_xpath = Utils.getAbsoluteXPath(refDriver, v_entry);
+        ExtractNodesJavaScript.captureNodeName(refDriver, v_entry_xpath, v_entry);
         KeyStrokeExecutor.pressTab(refDriver.switchTo().activeElement());
 
         WebElement v_entry_successor = refDriver.switchTo().activeElement();
         v_entry_successor_xpath = Utils.getAbsoluteXPath(refDriver, v_entry_successor);
+        ExtractNodesJavaScript.captureNodeName(refDriver, v_entry_successor_xpath, v_entry_successor);
         KeyStrokeExecutor.pressTab(refDriver.switchTo().activeElement());
 
         WebElement v_entry_successor_successor = refDriver.switchTo().activeElement();
         v_entry_successor_successor_xpath = Utils.getAbsoluteXPath(refDriver, v_entry_successor_successor);
+        ExtractNodesJavaScript.captureNodeName(refDriver, v_entry_successor_successor_xpath, v_entry_successor_successor);
         KeyStrokeExecutor.pressTab(refDriver.switchTo().activeElement());
 
         WebElement v_entry_successor_successor_successor = refDriver.switchTo().activeElement();
         v_entry_successor_successor_successor_xpath = Utils.getAbsoluteXPath(refDriver, v_entry_successor_successor_successor);
+        ExtractNodesJavaScript.captureNodeName(refDriver, v_entry_successor_successor_successor_xpath, v_entry_successor_successor_successor);
 
     }
 

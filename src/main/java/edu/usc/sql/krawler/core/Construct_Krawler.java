@@ -8,8 +8,6 @@ import edu.usc.sql.krawler.buildedges.interstate.threads.CrawlActionProcessorPoo
 import edu.usc.sql.krawler.buildedges.intrastate.CrawlActionNonMutationResult;
 import edu.usc.sql.krawler.buildedges.intrastate.threads.CrawlActionEdgeProcessorPool;
 import edu.usc.sql.krawler.buildgraphs.GetCrawlActionsForUIState;
-import edu.usc.sql.krawler.buildgraphs.Hop;
-import edu.usc.sql.krawler.buildgraphs.HopForwardDeeper;
 import edu.usc.sql.krawler.buildgraphs.UIState;
 import edu.usc.sql.krawler.buildnodes.ExtractNodesJavaScript;
 import edu.usc.sql.krawler.buildnodes.GetPageEntryElement;
@@ -27,6 +25,8 @@ import java.util.*;
 
 @NoArgsConstructor
 public class Construct_Krawler {
+
+  private static final int MAX_UI_STATES = 100;
 
   String subjectName;
   WebDriver refDriver;
@@ -81,76 +81,79 @@ public class Construct_Krawler {
     return nodesXpaths;
   }
 
-  public Set<CrawlAction> getInitialDeeperCrawlActions(UIState initialUIState){
-    Set<String> nodesXpaths = initialUIState.getNodesXpaths();
-    Set<CrawlAction> hop0CrawlAction = new HashSet<>();
-    for(String nodesXpath:nodesXpaths){
-      CrawlAction ca = null;
-      if(keysToCrawl.contains("ENTER")){
-        ca = new CrawlAction(subjectName, 0, new ArrayList<>(), nodesXpath, "ENTER");
-        ca.setOriginStateOfCrawl(initialUIState);
-        hop0CrawlAction.add(ca);
-      } else {
-//        for(String key:keysToCrawl){
-//          if(key.equalsIgnoreCase("TAB") || key.equalsIgnoreCase("SHIFTTAB")){  continue;  }
-//          ca = new CrawlAction(subjectName, 0, new ArrayList<>(), nodesXpath, key);
-//        }
-
+  public Set<CrawlAction> getCrawlActionsForState(UIState state){
+    Set<CrawlAction> actions = new HashSet<>();
+    for (String xpath : state.getNodesXpaths()) {
+      for (String key : keysToCrawl) {
+        if (!key.equalsIgnoreCase("ENTER") && !key.equalsIgnoreCase("SPACE")) {
+          continue;
+        }
+        CrawlAction action = new CrawlAction(
+                subjectName,
+                0,
+                state.getCrawlTrace(),
+                xpath,
+                key.toUpperCase(Locale.ROOT)
+        );
+        action.setOriginStateOfCrawl(state);
+        actions.add(action);
       }
-
-
     }
-
-    return hop0CrawlAction;
+    return actions;
   }
 
-  public Set<CrawlActionMutationResult> getCrawlActionResults(Hop hop){
-    Set<CrawlAction> hopCrawlAction = hop.getHopCrawlAction();
-
-    Set<CrawlActionMutationResult> hopCrawlActionMutationResult = new HashSet<>();
-    CrawlActionProcessorPool cappool = new CrawlActionProcessorPool(hopCrawlAction, numberOfConcurrentWebdrivers, url, proxyPort);
+  public Set<CrawlActionMutationResult> getCrawlActionResults(Set<CrawlAction> actions){
+    Set<CrawlActionMutationResult> results = new HashSet<>();
+    if (actions.isEmpty()) {
+      return results;
+    }
+    CrawlActionProcessorPool cappool =
+            new CrawlActionProcessorPool(actions, numberOfConcurrentWebdrivers, url, proxyPort);
     cappool.start();
     if (cappool.isFinishedProcessing()) {
-      hopCrawlActionMutationResult.addAll(cappool.getCrawlActionMutationResults());
+      results.addAll(cappool.getCrawlActionMutationResults());
     }
-
-    return hopCrawlActionMutationResult;
+    return results;
   }
 
-  public void processCrawlActionResults(Hop hop){
-    Set<CrawlActionMutationResult> hopiCrawlActionMutationResult = hop.getHopCrawlActionMutationResult();
+  private Set<UIState> processCrawlActionResults(Set<CrawlActionMutationResult> results){
+    Set<UIState> newlyDiscoveredStates = new LinkedHashSet<>();
+    boolean stateLimitReached = false;
 
-    for(CrawlActionMutationResult camr : hopiCrawlActionMutationResult){
-      UIState resultingState = camr.getResultingState();
+    for (CrawlActionMutationResult result : results) {
+      UIState resultingState = result.getResultingState();
+      boolean isNewState = !Results.isVisitedState(resultingState);
+      if (isNewState && Results.getVisitedStates().size() >= MAX_UI_STATES) {
+        stateLimitReached = true;
+        continue;
+      }
+
       Results.addToVisitedStates(resultingState);
+      if (isNewState) {
+        newlyDiscoveredStates.add(resultingState);
+      }
 
-      System.out.println(camr);
-
-      // create state transition
-      UIState originalState = camr.getOriginStateOfCrawl();
-
-      String v_s_xpath = camr.getElementXpath();
-      String action = camr.getAction();
-      int nextStateID = resultingState.getStateID();
-      String v_t_xpath = resultingState.getV_entry_xpath();
-      String v_t_successor_xpath = resultingState.getV_entry_successor_xpath();
-
-      Pair<Pair<Pair<String, String>, Integer>, Pair<String, String>> nextStateTransition = new Pair<>(new Pair<>(new Pair<>(v_s_xpath, action), nextStateID), new Pair<>(v_t_xpath, v_t_successor_xpath));
-      originalState.addToNextStateTransitionList(nextStateTransition);
-
+      UIState originalState = result.getOriginStateOfCrawl();
+      Pair<Pair<Pair<String, String>, Integer>, Pair<String, String>> transition =
+              new Pair<>(
+                      new Pair<>(
+                              new Pair<>(result.getElementXpath(), result.getAction()),
+                              resultingState.getStateID()
+                      ),
+                      new Pair<>(resultingState.getV_entry_xpath(), resultingState.getV_entry_successor_xpath())
+              );
+      originalState.addToNextStateTransitionList(transition);
     }
-//    if(hop.getHop()==1){
-//      System.out.println(hopiCrawlActionMutationResult.size());
-//      System.exit(0);
-//    }
 
-
-    System.out.println("getVisitedStates");
-    System.out.println(Results.getVisitedStates().size());
-    System.out.println(Results.getVisitedStates());
+    if (stateLimitReached) {
+      System.out.println("Reached the maximum of " + MAX_UI_STATES
+              + " UI states; additional new states were not added.");
+    }
+    return newlyDiscoveredStates;
   }
 
   public void process() {
+    Results.resetForNewCrawl();
     Utils.waitForResourceLoad(1);
 
 
@@ -160,10 +163,8 @@ public class Construct_Krawler {
 
 
 
-    int maxNumberOfHopsInCrawlDepth = 1;//3;
-
     Set<String> nodesXpaths = getInitialUIState();
-    UIState initialUIState = new UIState(nodesXpaths);
+    UIState initialUIState = new UIState(nodesXpaths, refDriver.getCurrentUrl());
     initialUIState.setParentStateID(-1);
     initialUIState.setStateID(Results.getUniqueUniversalStateID(initialUIState));
     initialUIState.setCrawlTrace(new ArrayList<>());
@@ -205,30 +206,18 @@ public class Construct_Krawler {
 
 
 
-    Hop hop0 = new Hop(0);
-    hop0.setHopCrawlAction(getInitialDeeperCrawlActions(initialUIState));
+    Set<UIState> frontier = new LinkedHashSet<>();
+    frontier.add(initialUIState);
+    Set<Integer> expandedStateIds = new HashSet<>();
 
-
-    Hop hopCurrent = hop0;
-
-
-    for (int i = 0; i < maxNumberOfHopsInCrawlDepth; i++) {
-      Hop hopi = hopCurrent;
-      // crawl the hop0 actions to get the crawl action results (those that caused a UI mutation, not page unload or same UI)
-      Set<CrawlActionMutationResult> hopiCrawlActionMutationResult = getCrawlActionResults(hopi);
-
-      hopi.setHopCrawlActionMutationResult(hopiCrawlActionMutationResult);
-      processCrawlActionResults(hopi);
-
-      // set up next hop based on previous hop data
-      // create the crawl actions for next hop based on the crawl action results from current hop
-      // *while ignored already visited state*
-      Hop hopiPlus1 = HopForwardDeeper.process(hopi);
-      System.out.println("taco " + i + " " + hopi.getHop() + " " + hopiPlus1.getHop());
-      System.out.println(hopiPlus1.getHop());
-      hopiPlus1.setHopCrawlAction(hopiPlus1.getHopCrawlAction());
-      hopCurrent = hopiPlus1;
-
+    while (!frontier.isEmpty()) {
+      Set<CrawlAction> actions = new HashSet<>();
+      for (UIState state : frontier) {
+        if (expandedStateIds.add(state.getStateID())) {
+          actions.addAll(getCrawlActionsForState(state));
+        }
+      }
+      frontier = processCrawlActionResults(getCrawlActionResults(actions));
     }
 
 
@@ -259,35 +248,6 @@ public class Construct_Krawler {
 //    Scanner scanner = new Scanner(System.in);
 //    System.out.print("getVisitedStates");
 //    scanner.nextLine();
-
-
-    for (UIState state : states) {
-      //PeriodicUpdate pu = new PeriodicUpdate(state.getStateID());
-
-
-      UIGraph uiState = new UIGraph();
-      uiState.setNodes(new HashSet<>());
-      uiState.setEdges(new HashSet<>());
-
-
-
-      UIGraphState uiGraphState = new UIGraphState(uiState);
-      uiGraphState.setParentUniversalStateID(state.getParentStateID());
-      uiGraphState.setUniversalStateID(state.getStateID());
-
-      uiGraphState.setNextStateTransitionList(state.getNextStateTransitionList());
-
-      UIGraphNode v_entry = new UIGraphNode(state.getV_entry_xpath());
-      UIGraphNode v_entry_successor = new UIGraphNode(state.getV_entry_successor_xpath());
-      uiGraphState.setV_entry(v_entry);
-      uiGraphState.setV_entry_successor(v_entry_successor);
-
-      Results.addToExploredDOMStateSet_size(uiGraphState);
-    }
-
-
-    System.out.print("yo what ");
-    //System.exit(0);
 
 
     Set<String> keysToCrawlForEdges = new HashSet<>(keysToCrawl);
@@ -377,6 +337,7 @@ public class Construct_Krawler {
       UIGraphState uiGraphState = new UIGraphState(uiState);
       uiGraphState.setParentUniversalStateID(state.getParentStateID());
       uiGraphState.setUniversalStateID(state.getStateID());
+      uiGraphState.setPageUrl(state.getPageUrl());
 
       uiGraphState.setNextStateTransitionList(state.getNextStateTransitionList());
 

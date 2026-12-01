@@ -45,20 +45,7 @@ public class CrawlActionEdgeProcessor implements Runnable {
 
         System.out.println(/*element.getXpath()*/elementXpath + "---" + action);
 //        GetTestSubjects gs = new GetTestSubjects(subjectName, Config.getProxyPort(), false);//
-        GetTestSubjects gs = null;
-
-        try {
-            gs = new GetTestSubjects(subjectName, pool.getProxyPort(), false);
-            WebDriver refDriver = gs.getRefDriver();
-
-            // existing body continues here
-
-        } finally {
-            if (gs != null) {
-                gs.shutdownWebDriver();
-            }
-        }
-
+        GetTestSubjects gs = new GetTestSubjects(subjectName, pool.getProxyPort(), false);
         WebDriver refDriver = gs.getRefDriver();
 
         // wait for page to load

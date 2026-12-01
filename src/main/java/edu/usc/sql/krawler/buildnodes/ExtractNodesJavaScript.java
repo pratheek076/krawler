@@ -2,6 +2,7 @@ package edu.usc.sql.krawler.buildnodes;
 
 import edu.usc.sql.krawler.utilities.Utils;
 import edu.usc.sql.krawler.utilities.ReadInJSResource;
+import edu.usc.sql.krawler.core.Results;
 import lombok.Getter;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -42,18 +43,48 @@ public class ExtractNodesJavaScript {
 
     public void obtainNodesInfo(WebDriver refDriver, List<WebElement> webElements){
 
-
         for(WebElement we:webElements){
             try {
                 String xpath = Utils.getAbsoluteXPath(refDriver, we);
                 nodesXpaths.add(xpath);
+                captureNodeName(refDriver, xpath, we);
             } catch (Exception e) {
+                System.err.println("Failed to capture UI node XPath.");
                 e.printStackTrace();
             }
-//            KWALIElementWrapper kew = new KWALIElementWrapper(we, xpath, "", "", "");
-//            nodes.add(kew);
         }
     }
+
+    public static void captureNodeName(WebDriver driver, String xpath, WebElement element) {
+        try {
+            Results.recordNodeName(driver.getCurrentUrl(), xpath, getAccessibleName(driver, element));
+        } catch (Exception e) {
+            System.err.println("Failed to capture UI node name for XPath: " + xpath);
+            e.printStackTrace();
+        }
+    }
+
+    public static String getAccessibleName(WebDriver driver, WebElement element) {
+        String script =
+                "const e = arguments[0];" +
+                "const clean = value => (value || '').replace(/\\s+/g, ' ').trim();" +
+                "const labelledBy = (e.getAttribute('aria-labelledby') || '').split(/\\s+/)" +
+                "  .map(id => document.getElementById(id))" +
+                "  .filter(node => node !== null)" +
+                "  .map(node => node.innerText || node.textContent || '').join(' ');" +
+                "const labels = e.labels ? Array.from(e.labels)" +
+                "  .map(label => label.innerText || label.textContent || '').join(' ') : '';" +
+                "const tagName = e.tagName.toLowerCase();" +
+                "const inputType = (e.type || '').toLowerCase();" +
+                "const value = ['button', 'submit', 'reset'].indexOf(inputType) >= 0 ? e.value : '';" +
+                "return clean(labelledBy) || clean(e.getAttribute('aria-label')) || clean(labels) ||" +
+                " clean(e.getAttribute('alt')) || clean(value) ||" +
+                " (tagName === 'body' || tagName === 'html' ? tagName : '') ||" +
+                " clean(e.innerText) || clean(e.textContent) || clean(e.getAttribute('placeholder')) ||" +
+                " clean(e.getAttribute('title')) || clean(e.getAttribute('role')) || tagName;";
+        return (String) ((JavascriptExecutor) driver).executeScript(script, element);
+    }
+
 
     public List<WebElement> filterVisibleElements(List<WebElement> webElements) {
         List<WebElement> filteredWebElements = new ArrayList<>();

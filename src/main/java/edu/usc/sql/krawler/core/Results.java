@@ -6,13 +6,34 @@ import edu.usc.sql.krawler.graphs.UIGraphState;
 import lombok.Getter;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 
 public class Results {
 
+    private static final ConcurrentMap<String, String> nodeNames = new ConcurrentHashMap<>();
+
+    public static void recordNodeName(String pageUrl, String xpath, String name) {
+        if (xpath != null && name != null && !name.trim().isEmpty()) {
+            nodeNames.putIfAbsent(nodeNameKey(pageUrl, xpath), name.trim());
+        }
+    }
+
+    public static String getNodeName(String pageUrl, String xpath) {
+        return xpath == null ? null : nodeNames.get(nodeNameKey(pageUrl, xpath));
+    }
+
+    private static String nodeNameKey(String pageUrl, String xpath) {
+        return UIState.normalizePageUrl(pageUrl) + '\u0000' + xpath;
+    }
+
+    public static void clearNodeNames() {
+        nodeNames.clear();
+    }
 
     public static int universalStateID = 0;
     public static Map<UIState, Integer> nodesXpathsUniversalStateIDMap = new HashMap<>();
-    public static int getUniqueUniversalStateID(UIState state) {
+    public static synchronized int getUniqueUniversalStateID(UIState state) {
         if (nodesXpathsUniversalStateIDMap.containsKey(state)) {
             System.out.println("Config: visible Dom ctrl elems state has been seen " + nodesXpathsUniversalStateIDMap.get(state));
             return nodesXpathsUniversalStateIDMap.get(state);
@@ -69,6 +90,14 @@ public class Results {
         }
     }
 
+    public static synchronized void resetForNewCrawl() {
+        nodeNames.clear();
+        universalStateID = 0;
+        nodesXpathsUniversalStateIDMap.clear();
+        exploredDOMStateSet_size.clear();
+        visitedStates.clear();
+        res.clear();
+    }
 
 
 }

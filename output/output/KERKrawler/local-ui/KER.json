@@ -1,0 +1,242 @@
+{"UIGraphStates": [
+   {
+      "nodes": [],
+      "v_special": [
+         {"v_entry": "/html[1]/body[1]"},
+         {"v_entry_successor": "/html[1]/body[1]/main[1]/section[2]/button[1]"}
+      ],
+      "edges": [],
+      "stateTransition": [],
+      "state_properties": [
+         {"thisStateID": 1},
+         {"parentStateID": 0}
+      ]
+   },
+   {
+      "nodes": [
+         {
+            "xpath": "/html[1]/body[1]",
+            "name": "body"
+         },
+         {
+            "xpath": "/html[1]/body[1]/main[1]/section[1]/button[2]",
+            "name": "About"
+         },
+         {
+            "xpath": "/html[1]/body[1]/main[1]/section[1]/button[1]",
+            "name": "Home"
+         }
+      ],
+      "v_special": [
+         {"v_entry": "/html[1]/body[1]"},
+         {"v_entry_successor": "/html[1]/body[1]/main[1]/section[1]/button[1]"}
+      ],
+      "edges": [
+         {
+            "phi": "SHIFTTAB",
+            "v_t": "/html[1]/body[1]/main[1]/section[1]/button[1]",
+            "v_s": "/html[1]/body[1]/main[1]/section[1]/button[2]"
+         },
+         {
+            "phi": "TAB",
+            "v_t": "/html[1]/body[1]/main[1]/section[1]/button[1]",
+            "v_s": "/html[1]/body[1]"
+         },
+         {
+            "phi": "SHIFTTAB",
+            "v_t": "/html[1]/body[1]",
+            "v_s": "/html[1]/body[1]/main[1]/section[1]/button[1]"
+         },
+         {
+            "phi": "SHIFTTAB",
+            "v_t": "/html[1]/body[1]/main[1]/section[1]/button[2]",
+            "v_s": "/html[1]/body[1]"
+         },
+         {
+            "phi": "TAB",
+            "v_t": "/html[1]/body[1]",
+            "v_s": "/html[1]/body[1]/main[1]/section[1]/button[2]"
+         },
+         {
+            "phi": "TAB",
+            "v_t": "/html[1]/body[1]/main[1]/section[1]/button[2]",
+            "v_s": "/html[1]/body[1]/main[1]/section[1]/button[1]"
+         }
+      ],
+      "stateTransition": [
+         {
+            "phi": "ENTER",
+            "nextStateID": 1,
+            "v_t": "/html[1]/body[1]",
+            "v_t_successor": "/html[1]/body[1]/main[1]/section[2]/button[1]",
+            "v_s": "/html[1]/body[1]/main[1]/section[1]/button[1]"
+         },
+         {
+            "phi": "ENTER",
+            "nextStateID": 2,
+            "v_t": "/html[1]/body[1]/dialog[1]/button[1]",
+            "v_t_successor": "/html[1]/body[1]/dialog[1]/button[2]",
+            "v_s": "/html[1]/body[1]/main[1]/section[1]/button[2]"
+         }
+      ],
+      "state_properties": [
+         {"thisStateID": 0},
+         {"parentStateID": -1}
+      ]
+   },
+   {
+      "nodes": [],
+      "v_special": [
+         {"v_entry": "/html[1]/body[1]/dialog[1]/button[1]"},
+         {"v_entry_successor": "/html[1]/body[1]/dialog[1]/button[2]"}
+      ],
+      "edges": [],
+      "stateTransition": [],
+      "state_properties": [
+         {"thisStateID": 2},
+         {"parentStateID": 0}
+      ]
+   },
+   {
+      "nodes": [
+         {
+            "xpath": "/html[1]/body[1]/main[1]/section[2]/button[1]",
+            "name": "Back to landing page"
+         },
+         {
+            "xpath": "/html[1]/body[1]",
+            "name": "body"
+         },
+         {
+            "xpath": "/html[1]/body[1]/main[1]/section[2]/button[2]",
+            "name": "Details"
+         }
+      ],
+      "v_special": [
+         {"v_entry": "/html[1]/body[1]"},
+         {"v_entry_successor": "/html[1]/body[1]/main[1]/section[2]/button[1]"}
+      ],
+      "edges": [
+         {
+            "phi": "TAB",
+            "v_t": "/html[1]/body[1]/main[1]/section[2]/button[1]",
+            "v_s": "/html[1]/body[1]"
+         },
+         {
+            "phi": "SHIFTTAB",
+            "v_t": "/html[1]/body[1]/main[1]/section[2]/button[1]",
+            "v_s": "/html[1]/body[1]/main[1]/section[2]/button[2]"
+         },
+         {
+            "phi": "TAB",
+            "v_t": "/html[1]/body[1]",
+            "v_s": "/html[1]/body[1]/main[1]/section[2]/button[2]"
+         },
+         {
+            "phi": "SHIFTTAB",
+            "v_t": "/html[1]/body[1]/main[1]/section[2]/button[2]",
+            "v_s": "/html[1]/body[1]"
+         },
+         {
+            "phi": "TAB",
+            "v_t": "/html[1]/body[1]/main[1]/section[2]/button[2]",
+            "v_s": "/html[1]/body[1]/main[1]/section[2]/button[1]"
+         },
+         {
+            "phi": "SHIFTTAB",
+            "v_t": "/html[1]/body[1]",
+            "v_s": "/html[1]/body[1]"
+         }
+      ],
+      "stateTransition": [],
+      "state_properties": [
+         {"thisStateID": 1},
+         {"parentStateID": 0}
+      ]
+   },
+   {
+      "nodes": [],
+      "v_special": [
+         {"v_entry": "/html[1]/body[1]"},
+         {"v_entry_successor": "/html[1]/body[1]/main[1]/section[1]/button[1]"}
+      ],
+      "edges": [],
+      "stateTransition": [
+         {
+            "phi": "ENTER",
+            "nextStateID": 1,
+            "v_t": "/html[1]/body[1]",
+            "v_t_successor": "/html[1]/body[1]/main[1]/section[2]/button[1]",
+            "v_s": "/html[1]/body[1]/main[1]/section[1]/button[1]"
+         },
+         {
+            "phi": "ENTER",
+            "nextStateID": 2,
+            "v_t": "/html[1]/body[1]/dialog[1]/button[1]",
+            "v_t_successor": "/html[1]/body[1]/dialog[1]/button[2]",
+            "v_s": "/html[1]/body[1]/main[1]/section[1]/button[2]"
+         }
+      ],
+      "state_properties": [
+         {"thisStateID": 0},
+         {"parentStateID": -1}
+      ]
+   },
+   {
+      "nodes": [
+         {
+            "xpath": "/html[1]/body[1]/dialog[1]/button[2]",
+            "name": "View age"
+         },
+         {
+            "xpath": "/html[1]/body[1]/dialog[1]/button[3]",
+            "name": "Close"
+         },
+         {
+            "xpath": "/html[1]/body[1]/dialog[1]/button[1]",
+            "name": "View name"
+         }
+      ],
+      "v_special": [
+         {"v_entry": "/html[1]/body[1]/dialog[1]/button[1]"},
+         {"v_entry_successor": "/html[1]/body[1]/dialog[1]/button[2]"}
+      ],
+      "edges": [
+         {
+            "phi": "TAB",
+            "v_t": "/html[1]/body[1]/dialog[1]/button[1]",
+            "v_s": "/html[1]/body[1]/dialog[1]/button[3]"
+         },
+         {
+            "phi": "SHIFTTAB",
+            "v_t": "/html[1]/body[1]/dialog[1]/button[3]",
+            "v_s": "/html[1]/body[1]/dialog[1]/button[1]"
+         },
+         {
+            "phi": "TAB",
+            "v_t": "/html[1]/body[1]/dialog[1]/button[2]",
+            "v_s": "/html[1]/body[1]/dialog[1]/button[1]"
+         },
+         {
+            "phi": "SHIFTTAB",
+            "v_t": "/html[1]/body[1]/dialog[1]/button[2]",
+            "v_s": "/html[1]/body[1]/dialog[1]/button[3]"
+         },
+         {
+            "phi": "TAB",
+            "v_t": "/html[1]/body[1]/dialog[1]/button[3]",
+            "v_s": "/html[1]/body[1]/dialog[1]/button[2]"
+         },
+         {
+            "phi": "SHIFTTAB",
+            "v_t": "/html[1]/body[1]/dialog[1]/button[1]",
+            "v_s": "/html[1]/body[1]/dialog[1]/button[2]"
+         }
+      ],
+      "stateTransition": [],
+      "state_properties": [
+         {"thisStateID": 2},
+         {"parentStateID": 0}
+      ]
+   }
+]}

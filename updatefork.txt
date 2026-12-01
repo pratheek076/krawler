@@ -1,0 +1,33 @@
+When the original krawler gets some changes.
+This can be incorporated into my local main branch as follows -
+1) git switch main
+2) git fetch upstream
+3) git merge upstream/main
+4) git push origin main
+
+If the original upstream branch has some changes,
+then if i have to merge to my main branch without making a commit assuming no conflicts,
+1) git pull upstream main
+
+If there are some changes, to merge them into my currrent branch, I would have to make some commits
+1) git merge upstream/main
+
+My other branch can be updated as follows - 
+git switch pratheek/test
+git merge main
+
+To create a graph representation from the ker.json file
+python3 ker_to_graph.py \
+  output/output/KERKrawler/local-ui/KER.json \
+  -o output/output/KERKrawler/local-ui/KER-graph.dot \
+  --svg output/output/KERKrawler/local-ui/KER-graph.svg
+
+To capture a website for Krawler
+1) To start a capture:
+mkdir -p cached_subjects
+./src/main/resources/mitmproxy-5.3.0/mitmdump -p 9998 -w cached_subjects/my-site
+
+2) Open a separate Chrome profile routed through the proxy. The captured data will be saved in cached_subjects/my-site:
+open -na "Google Chrome" --args --user-data-dir=/tmp/krawler-my-site-profile --proxy-server=http://127.0.0.1:9998
+
+3) Browse the site and visit the pages you want to capture. Once done, stop mitmdump with Ctrl+C.
