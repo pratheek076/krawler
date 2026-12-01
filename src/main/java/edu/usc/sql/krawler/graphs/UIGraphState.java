@@ -7,7 +7,6 @@ import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 
 @Setter
@@ -24,7 +23,6 @@ public class UIGraphState {
 //  Set<Integer> parentUniversalStateIDs;
   int parentUniversalStateID;
   int universalStateID;
-  String pageUrl;
 //  boolean isADialogState;
 //  DomState prePreModalTrigger;
 //  public ArrayList<ArrayList<String>> ctrlElementClusters;
@@ -104,7 +102,9 @@ public class UIGraphState {
   //Idea from effective Java : Item 9
   @Override
   public int hashCode() {
-    return Objects.hash(universalStateID, pageUrl);
+    int result = 17;
+    result = 31 * result + uigraph.hashCode();
+    return result;
   }
 
 
@@ -119,8 +119,7 @@ public class UIGraphState {
       return false;
     }
     UIGraphState state2 = (UIGraphState) o;
-    return universalStateID == state2.universalStateID
-            && Objects.equals(pageUrl, state2.pageUrl);
+    return uigraph.equals(state2.getUigraph());
   }
 
 

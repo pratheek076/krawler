@@ -4,9 +4,7 @@ import edu.usc.sql.krawler.utilities.Pair;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.net.URI;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -18,7 +16,6 @@ public class UIState {
     int stateID;
     List<Pair<String, String>> crawlTrace;
     Set<String> nodesXpaths;
-    String pageUrl;
 
     List<Pair<Pair<Pair<String, String>, Integer>, Pair<String, String>>> nextStateTransitionList;
     public void addToNextStateTransitionList(Pair<Pair<Pair<String, String>, Integer>, Pair<String, String>> nextStateTransition){
@@ -31,21 +28,9 @@ public class UIState {
     String v_entry_successor_successor_successor_xpath;
 
 
-    public UIState(Set<String> nodesXpaths, String pageUrl) {
-        this.nodesXpaths = new HashSet<>(nodesXpaths);
-        this.pageUrl = normalizePageUrl(pageUrl);
-        this.nextStateTransitionList = new ArrayList<>();
-    }
-
     public UIState(Set<String> nodesXpaths) {
-        this(nodesXpaths, "");
-    }
-
-    public static String normalizePageUrl(String pageUrl) {
-        if (pageUrl == null || pageUrl.trim().isEmpty()) {
-            return "";
-        }
-        return URI.create(pageUrl.trim()).normalize().toString();
+        this.nodesXpaths = nodesXpaths;
+        this.nextStateTransitionList = new ArrayList<>();
     }
 
     @Override
@@ -53,20 +38,18 @@ public class UIState {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         UIState uiState = (UIState) o;
-        return this.nodesXpaths.equals(uiState.nodesXpaths)
-                && this.pageUrl.equals(uiState.pageUrl);
+        return this.nodesXpaths.equals(uiState.nodesXpaths);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(nodesXpaths, pageUrl);
+        return Objects.hash(nodesXpaths);
     }
 
     @Override
     public String toString() {
         return "UIState{" +
                 "crawlTrace=" + crawlTrace +
-                ", pageUrl='" + pageUrl + '\'' +
                 ", nodesXpaths=" + nodesXpaths +
                 '}';
     }

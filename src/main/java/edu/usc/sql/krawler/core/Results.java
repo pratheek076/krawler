@@ -13,18 +13,14 @@ public class Results {
 
     private static final ConcurrentMap<String, String> nodeNames = new ConcurrentHashMap<>();
 
-    public static void recordNodeName(String pageUrl, String xpath, String name) {
+    public static void recordNodeName(String xpath, String name) {
         if (xpath != null && name != null && !name.trim().isEmpty()) {
-            nodeNames.putIfAbsent(nodeNameKey(pageUrl, xpath), name.trim());
+            nodeNames.putIfAbsent(xpath, name.trim());
         }
     }
 
-    public static String getNodeName(String pageUrl, String xpath) {
-        return xpath == null ? null : nodeNames.get(nodeNameKey(pageUrl, xpath));
-    }
-
-    private static String nodeNameKey(String pageUrl, String xpath) {
-        return UIState.normalizePageUrl(pageUrl) + '\u0000' + xpath;
+    public static String getNodeName(String xpath) {
+        return xpath == null ? null : nodeNames.get(xpath);
     }
 
     public static void clearNodeNames() {
@@ -33,7 +29,7 @@ public class Results {
 
     public static int universalStateID = 0;
     public static Map<UIState, Integer> nodesXpathsUniversalStateIDMap = new HashMap<>();
-    public static synchronized int getUniqueUniversalStateID(UIState state) {
+    public static int getUniqueUniversalStateID(UIState state) {
         if (nodesXpathsUniversalStateIDMap.containsKey(state)) {
             System.out.println("Config: visible Dom ctrl elems state has been seen " + nodesXpathsUniversalStateIDMap.get(state));
             return nodesXpathsUniversalStateIDMap.get(state);
@@ -90,14 +86,6 @@ public class Results {
         }
     }
 
-    public static synchronized void resetForNewCrawl() {
-        nodeNames.clear();
-        universalStateID = 0;
-        nodesXpathsUniversalStateIDMap.clear();
-        exploredDOMStateSet_size.clear();
-        visitedStates.clear();
-        res.clear();
-    }
 
 
 }

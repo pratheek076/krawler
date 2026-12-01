@@ -26,13 +26,6 @@ def get_state_id(state):
     raise ValueError("A state is missing thisStateID in state_properties")
 
 
-def get_page_url(state):
-    for prop in state.get("state_properties", []):
-        if "pageUrl" in prop:
-            return str(prop["pageUrl"])
-    return ""
-
-
 def get_special_value(state, name):
     for item in state.get("v_special", []):
         if name in item:
@@ -94,13 +87,9 @@ def build_dot(ker, labels, title="Keyboard focus graph", skipped_transitions=Non
             node_ids[state_id] = state_nodes
         entry = get_special_value(state, "v_entry")
         successor = get_special_value(state, "v_entry_successor")
-        state_label = f"UI state {state_id}"
-        page_url = get_page_url(state)
-        if page_url:
-            state_label += f"\n{page_url}"
         lines.append(f"  subgraph cluster_state_{state_id} {{")
         lines.append(
-            f"    label={dot_quote(state_label)}; "
+            f"    label={dot_quote(f'UI state {state_id}')}; "
             'color="#c7d5df"; style=rounded;'
         )
         for node in state["nodes"]:

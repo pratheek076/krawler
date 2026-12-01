@@ -23,13 +23,13 @@ public class WriteUIGraphToJSON {
     this.uiGraphStateList = uiGraphStateList;
   }
 
-  public JSONArray prepareNodes(Set<UIGraphNode> uiGraphNodes, String pageUrl) {
+  public JSONArray prepareNodes(Set<UIGraphNode> uiGraphNodes) {
     JSONArray nodesArr = new JSONArray();
 
     for (UIGraphNode node : uiGraphNodes) {
       JSONObject nodeObj = new JSONObject();
       nodeObj.put("xpath", node.getXpath());
-      String name = Results.getNodeName(pageUrl, node.getXpath());
+      String name = Results.getNodeName(node.getXpath());
       nodeObj.put("name", name == null ? "" : name);
       nodesArr.put(nodeObj);
     }
@@ -75,7 +75,6 @@ public class WriteUIGraphToJSON {
     JSONArray stateInfoArr = new JSONArray();
     stateInfoArr.put(new JSONObject().put("thisStateID", uiGraphState.getUniversalStateID()));
     stateInfoArr.put(new JSONObject().put("parentStateID", uiGraphState.getParentUniversalStateID()));
-    stateInfoArr.put(new JSONObject().put("pageUrl", uiGraphState.getPageUrl()));
     return stateInfoArr;
   }
 
@@ -118,7 +117,7 @@ public class WriteUIGraphToJSON {
     for (UIGraphState uiGraphState : uiGraphStateList) {
       UIGraph uiGraph = uiGraphState.getUigraph();
 
-      JSONArray nodesArr = prepareNodes(uiGraph.getNodes(), uiGraphState.getPageUrl());
+      JSONArray nodesArr = prepareNodes(uiGraph.getNodes());
       JSONArray edgesArr = prepareEdges(uiGraph.getEdges());
       JSONArray stateTransitionArr = prepareStateTransitionArr(uiGraphState.getNextStateTransitionList());
       JSONArray stateInfoArr = prepareStateInfoArr(uiGraphState);

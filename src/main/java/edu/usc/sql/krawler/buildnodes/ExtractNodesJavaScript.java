@@ -57,7 +57,7 @@ public class ExtractNodesJavaScript {
 
     public static void captureNodeName(WebDriver driver, String xpath, WebElement element) {
         try {
-            Results.recordNodeName(driver.getCurrentUrl(), xpath, getAccessibleName(driver, element));
+            Results.recordNodeName(xpath, getAccessibleName(driver, element));
         } catch (Exception e) {
             System.err.println("Failed to capture UI node name for XPath: " + xpath);
             e.printStackTrace();

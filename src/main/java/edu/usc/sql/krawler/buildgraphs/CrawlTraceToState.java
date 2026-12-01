@@ -30,14 +30,8 @@ public class CrawlTraceToState {
 //          return;        // recall that this jumps out of current method up to run(), where the while loop is
 //        }
 
-        String pageUrlBeforeAction = UIState.normalizePageUrl(refDriver.getCurrentUrl());
         KeyStrokeExecutor.sendKey(phi, v_s);                    // execute keystroke
-        String pageUrlAfterAction = UIState.normalizePageUrl(refDriver.getCurrentUrl());
-        if (!pageUrlBeforeAction.equals(pageUrlAfterAction)) {
-          Utils.waitForPageLoad(refDriver, 20);
-        } else {
-          Utils.waitForResourceLoad(0.5);
-        }
+        Utils.waitForResourceLoad(0.5);
       }
 
   }

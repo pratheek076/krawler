@@ -49,15 +49,12 @@ public class CrawlActionMutationResult {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         CrawlActionMutationResult that = (CrawlActionMutationResult) o;
-        return Objects.equals(originStateOfCrawl, that.originStateOfCrawl)
-                && Objects.equals(elementXpath, that.elementXpath)
-                && Objects.equals(action, that.action)
-                && Objects.equals(resultingState, that.resultingState);
+        return resultingState.equals(that.resultingState);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(originStateOfCrawl, elementXpath, action, resultingState);
+        return Objects.hash(resultingState);
     }
 
     @Override

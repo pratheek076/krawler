@@ -198,9 +198,7 @@ then the crawler expects the cached subject data to be associated with:
 /path/to/cached-subjects/netflix
 ```
 
-This path is a mitmproxy flow-capture file named after the subject, not a directory. When creating it, visit the start page and every same-host page needed during replay. mitmproxy can only replay content and behavior that was captured during caching.
-
-The crawler follows same-host, same-tab page navigations and records each page as a UI state. Capture the start page and the destination pages in the same mitmproxy cache. Crawling explores at most 100 distinct UI states per run; external hosts and links that open a new tab are not followed.
+When creating a cache, interact with the parts of the web page that should be available during replay. mitmproxy can only replay content and behavior that was captured during caching.
 
 Avoid unnecessary infinite scrolling, autoplaying content, or unrelated dynamic content when building caches, because large caches can significantly slow later crawling runs.
 
@@ -239,8 +237,6 @@ Each node in `KER.json` includes its XPath and a best-effort UI name, derived fr
 accessible-label attributes, associated labels, element text, and similar metadata.
 The XPath remains the identifier used by graph edges and state transitions. If no
 human-readable name is available, the element role or tag name is used as a fallback.
-Each state also records its page URL; state identity combines that URL with the set
-of visible control XPaths.
 The `ker_to_graph.py` script uses the stored name for graph labels; an optional
 `--labels` mapping can override those names.
 
